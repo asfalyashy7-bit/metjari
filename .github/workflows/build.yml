@@ -12,7 +12,8 @@ jobs:
           distribution: 'temurin'
       - name: Build Debug APK
         run: gradle assembleDebug
-      - uses: actions/upload-artifact@v4
+      - name: Upload APK to Release
+        uses: softprops/action-gh-release@v2
         with:
-          name: app-debug
-          path: '**/build/outputs/apk/debug/*.apk'
+          tag_name: v1.0
+          files: '**/build/outputs/apk/debug/*.apk'
