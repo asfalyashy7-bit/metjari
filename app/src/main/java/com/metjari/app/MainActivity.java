@@ -1,5 +1,6 @@
 package com.metjari.app;
 
+import android.app.Activity;
 import android.os.Bundle;
 import android.widget.*;
 import android.view.Gravity;
@@ -7,10 +8,9 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.content.Intent;
 import android.net.Uri;
-import androidx.appcompat.app.AppCompatActivity;
 import java.util.*;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends Activity {
 
     String purple = "#6A1B9A";
     String gold = "#C9A227";
@@ -203,4 +203,4 @@ public class MainActivity extends AppCompatActivity {
         lay.addView(btn("← رجوع", ()->showHome()));
         setContentView(lay);
     }
-            }
+                     }
