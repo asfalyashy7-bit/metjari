@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_dark">#2D0A4E</color>
+    <color name="purple_main">#4B1D7A</color>
+    <color name="gold">#C9A227</color>
+    <color name="gold_light">#F5D67B</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="gray_light">#F5F5F5</color>
+</resources>
