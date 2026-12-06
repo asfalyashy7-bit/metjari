@@ -1,74 +1,26 @@
 package com.metjari.app;
-
-import android.app.Activity;
-import android.os.Bundle;
-import android.widget.*;
-import android.view.Gravity;
-import android.graphics.Color;
-import android.graphics.Typeface;
-import android.content.Intent;
-import android.net.Uri;
-import android.os.Handler;
-import java.util.*;
-
-public class MainActivity extends Activity {
-
-    String purple = "#7B4DFF";
-    String purpleDark = "#5A2EE0";
-    String WHATSAPP = "967770000000";
-    String role = "زبون";
-    String currentCat = "الكل";
-    String currentUser = "";
-    String currentTab = "الرئيسية";
-    int totalSales = 0;
-    int totalProfit = 0;
-    ArrayList<String[]> products = new ArrayList<>();
-    ArrayList<String[]> cart = new ArrayList<>();
-    ArrayList<String[]> staff = new ArrayList<>();
-    Uri pickedImage = null;
-    ImageView pickedPreview;
-    int REQ_IMG = 1001;
-
-    @Override protected void onCreate(Bundle b) {
-        super.onCreate(b);
-        showSplash();
-    }
-
-    @Override protected void onActivityResult(int req, int res, Intent data){
-        super.onActivityResult(req,res,data);
-        if(req==REQ_IMG && res==RESULT_OK && data!=null){
-            pickedImage = data.getData();
-            if(pickedPreview!=null && pickedImage!=null) pickedPreview.setImageURI(pickedImage);
-        }
-    }
-
-    android.graphics.drawable.GradientDrawable bg(String c, float r){
-        android.graphics.drawable.GradientDrawable d = new android.graphics.drawable.GradientDrawable();
-        d.setColor(Color.parseColor(c)); d.setCornerRadius(r); return d;
-    }
-    android.graphics.drawable.GradientDrawable bg(String c){ return bg(c,30f); }
-
-    TextView txt(String t, float s, boolean bold, String c){
-        TextView v = new TextView(this); v.setText(t); v.setTextSize(s);
-        v.setTextColor(Color.parseColor(c));
-        if(bold) v.setTypeface(Typeface.DEFAULT_BOLD);
-        v.setGravity(Gravity.RIGHT); return v;
-    }
-
-    Button btn(String t, Runnable r){
-        Button b = new Button(this); b.setText(t); b.setTextSize(15f);
-        b.setTextColor(Color.WHITE); b.setBackground(bg(purple,25f));
-        b.setOnClickListener(v->r.run()); return b;
-    }
-
-    Button goldBtn(String t, Runnable r){ return btn(t,r); }
-
-    Button smallBtn(String t, Runnable r){
-        Button b = new Button(this); b.setText(t); b.setTextSize(12f);
-        b.setTextColor(Color.parseColor(purple)); b.setBackground(bg("#FFFFFF",20f));
-        b.setOnClickListener(v->r.run()); return b;
-    }
-
-    EditText input(String hint){
-        EditText e = new EditText(this); e.setHint(hint); e.setTextColor(Color.BLACK);
-        e.setHintTextColor(Color.GRAY); e.setBackground(bg
+import android.app.Activity;import android.os.Bundle;import android.widget.*;import android.view.Gravity;import android.graphics.Color;import android.graphics.Typeface;import android.content.Intent;import android.net.Uri;import android.os.Handler;import java.util.*;
+public class MainActivity extends Activity{
+String P="#7B4DFF",D="#5A2EE0",W="967770000000",role="زبون",user="",tab="الرئيسية";int sales=0,profit=0;
+ArrayList<String[]> pro=new ArrayList<>(),cart=new ArrayList<>(),stf=new ArrayList<>();Uri img=null;ImageView pv;int REQ=1001;
+protected void onCreate(Bundle b){super.onCreate(b);showSplash();}
+protected void onActivityResult(int q,int r,Intent d){super.onActivityResult(q,r,d);if(q==REQ&&r==RESULT_OK&&d!=null){img=d.getData();if(pv!=null)pv.setImageURI(img);}}
+android.graphics.drawable.GradientDrawable bg(String c,float r){android.graphics.drawable.GradientDrawable x=new android.graphics.drawable.GradientDrawable();x.setColor(Color.parseColor(c));x.setCornerRadius(r);return x;}
+android.graphics.drawable.GradientDrawable bg(String c){return bg(c,30f);}
+TextView T(String t,float s,boolean bo,String c){TextView v=new TextView(this);v.setText(t);v.setTextSize(s);v.setTextColor(Color.parseColor(c));if(bo)v.setTypeface(Typeface.DEFAULT_BOLD);v.setGravity(Gravity.RIGHT);return v;}
+Button B(String t,Runnable r){Button b=new Button(this);b.setText(t);b.setTextColor(Color.WHITE);b.setBackground(bg(P,25f));b.setOnClickListener(v->r.run());return b;}
+EditText E(String h){EditText e=new EditText(this);e.setHint(h);e.setTextColor(Color.BLACK);e.setHintTextColor(Color.GRAY);e.setBackground(bg("#FFFFFF",25f));e.setPadding(30,28,30,28);return e;}
+int N(String s){try{return Integer.parseInt(s.trim());}catch(Exception e){return 0;}}
+void showSplash(){LinearLayout l=new LinearLayout(this);l.setOrientation(LinearLayout.VERTICAL);l.setGravity(Gravity.CENTER);l.setBackgroundColor(Color.parseColor(D));l.addView(T("🛍️",90f,false,"#FFFFFF"));TextView t=T("متجرك",55f,true,"#FFFFFF");t.setGravity(Gravity.CENTER);l.addView(t);setContentView(l);new Handler().postDelayed(()->showLogin(),1500);}
+void showLogin(){ScrollView s=new ScrollView(this);LinearLayout l=new LinearLayout(this);l.setOrientation(LinearLayout.VERTICAL);l.setPadding(40,50,40,40);s.addView(l);l.addView(T("متجرك",38f,true,P));EditText ph=E("رقم الهاتف"),ps=E("كلمة السر");l.addView(ph);l.addView(ps);l.addView(B("دخول",()->{String p=ph.getText().toString(),w=ps.getText().toString();if(!p.isEmpty())user=p;if(w.equals("1234"))role="مدير";else if(w.equals("1111"))role="موظف";else role="زبون";showHome();}));LinearLayout r=new LinearLayout(this);r.setOrientation(LinearLayout.HORIZONTAL);Button a=new Button(this);a.setText("👑 مدير");a.setOnClickListener(v->{role="مدير";user="المدير";showHome();});Button b2=new Button(this);b2.setText("🛍️ زبون");b2.setOnClickListener(v->{role="زبون";showHome();});r.addView(a);r.addView(b2);l.addView(r);l.addView(T("مدير: 1234 | موظف: 1111",12f,false,"#999999"));setContentView(s);}
+void showHome(){if(role.equals("زبون"))showCus();else showMan();}
+void showMan(){ScrollView s=new ScrollView(this);LinearLayout l=new LinearLayout(this);l.setOrientation(LinearLayout.VERTICAL);l.setPadding(25,25,25,25);s.addView(l);l.addView(T("متجرك - "+role,22f,true,P));l.addView(T("المبيعات: "+sales+" ريال",16f,true,"#222222"));l.addView(T("الأرباح: "+profit+" ريال",16f,true,"#0A7A42"));l.addView(T("منتجات: "+pro.size()+" | موظفين: "+stf.size(),15f,false,"#222222"));l.addView(B("➕ إضافة منتج + سعر + ربح",()->addPro()));l.addView(B("👥 إضافة موظف",()->addStf()));l.addView(B("📦 عرض المنتجات",()->showPros()));l.addView(B("📋 عرض الموظفين",()->showStf()));l.addView(B("👀 واجهة الزبون",()->{role="زبون";showCus();}));l.addView(B("🚪 خروج",()->showLogin()));setContentView(s);}
+void showPros(){ScrollView s=new ScrollView(this);LinearLayout l=new LinearLayout(this);l.setOrientation(LinearLayout.VERTICAL);l.setPadding(25,25,25,25);s.addView(l);l.addView(T("📦 منتجاتي",22f,true,"#111111"));if(pro.isEmpty())l.addView(T("لا توجد منتجات بعد",16f,false,"#999999"));for(String[] p:pro){l.addView(T(p[0]+" - "+p[1]+" ريال",17f,true,"#111111"));l.addView(T("شراء: "+p[3]+" | ربح: "+p[4]+" | موديل: "+p[2],14f,false,"#222222"));l.addView(B("🗑️ حذف",()->{pro.remove(p);showPros();}));}l.addView(B("➕ إضافة",()->addPro()));l.addView(B("← رجوع",()->showMan()));setContentView(s);}
+void addPro(){ScrollView s=new ScrollView(this);LinearLayout l=new LinearLayout(this);l.setOrientation(LinearLayout.VERTICAL);l.setPadding(30,30,30,30);s.addView(l);l.addView(T("➕ منتج جديد",20f,true,"#111111"));EditText n=E("اسم المنتج"),sell=E("سعر البيع مثال 14000"),buy=E("سعر الشراء مثال 10000"),cd=E("الموديل MJ-xxx"),ds=E("الوصف");l.addView(n);l.addView(sell);l.addView(buy);l.addView(cd);l.addView(ds);TextView pt=T("الربح: 0 ريال",15f,true,"#0A7A42");l.addView(pt);android.text.TextWatcher w=new android.text.TextWatcher(){public void beforeTextChanged(CharSequence a,int b,int c,int d){}public void onTextChanged(CharSequence a,int b,int c,int d){}public void afterTextChanged(android.text.Editable a){pt.setText("الربح: "+(N(sell.getText().toString())-N(buy.getText().toString()))+" ريال ✅");}};sell.addTextChangedListener(w);buy.addTextChangedListener(w);pv=new ImageView(this);pv.setLayoutParams(new LinearLayout.LayoutParams(400,400));l.addView(pv);img=null;l.addView(B("📸 اختر صورة",()->{startActivityForResult(new Intent(Intent.ACTION_PICK,android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI),REQ);}));l.addView(B("💾 حفظ",()->{if(n.getText().toString().isEmpty()){Toast.makeText(this,"اكتب الاسم",Toast.LENGTH_SHORT).show();return;}int se=N(sell.getText().toString()),bu=N(buy.getText().toString());pro.add(new String[]{n.getText().toString(),String.valueOf(se),cd.getText().toString(),String.valueOf(bu),String.valueOf(se-bu),ds.getText().toString()});Toast.makeText(this,"تم الحفظ ✅",Toast.LENGTH_SHORT).show();showMan();}));l.addView(B("← رجوع",()->showMan()));setContentView(s);}
+void addStf(){ScrollView s=new ScrollView(this);LinearLayout l=new LinearLayout(this);l.setOrientation(LinearLayout.VERTICAL);l.setPadding(30,30,30,30);s.addView(l);l.addView(T("👥 موظف جديد",20f,true,"#111111"));EditText n=E("اسم الموظف"),ph=E("رقم الهاتف"),jb=E("الوظيفة"),pw=E("كلمة السر"),sa=E("الراتب");l.addView(n);l.addView(ph);l.addView(jb);l.addView(pw);l.addView(sa);l.addView(B("💾 حفظ",()->{stf.add(new String[]{n.getText().toString(),ph.getText().toString(),jb.getText().toString(),pw.getText().toString(),sa.getText().toString()});Toast.makeText(this,"تم ✅",Toast.LENGTH_SHORT).show();showStf();}));l.addView(B("← رجوع",()->showMan()));setContentView(s);}
+void showStf(){ScrollView s=new ScrollView(this);LinearLayout l=new LinearLayout(this);l.setOrientation(LinearLayout.VERTICAL);l.setPadding(30,30,30,30);s.addView(l);l.addView(T("👥 الموظفين ("+stf.size()+")",22f,true,"#111111"));if(stf.isEmpty())l.addView(T("لا يوجد موظفين بعد",16f,false,"#999999"));for(String[] x:stf){l.addView(T("👤 "+x[0]+" - "+x[2],17f,true,"#111111"));l.addView(T("هاتف: "+x[1]+" | سر: "+x[3]+" | راتب: "+x[4],14f,false,"#222222"));l.addView(B("🗑️ حذف",()->{stf.remove(x);showStf();}));}l.addView(B("➕ إضافة",()->addStf()));l.addView(B("← رجوع",()->showMan()));setContentView(s);}
+LinearLayout nav(){LinearLayout n=new LinearLayout(this);n.setOrientation(LinearLayout.HORIZONTAL);n.setBackground(bg(P,0f));String[][] it={{"🏠","الرئيسية"},{"◭","الفئات"},{"🛒","السلة"}};for(String[] a:it){LinearLayout c=new LinearLayout(this);c.setOrientation(LinearLayout.VERTICAL);c.setGravity(Gravity.CENTER);c.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1f));TextView t=T(a[0]+" "+a[1],15f,true,a[1].equals(tab)?"#FFFFFF":"#D8CCFF");t.setGravity(Gravity.CENTER);c.addView(t);c.setOnClickListener(v->{tab=a[1];if(a[1].equals("الرئيسية"))showCus();if(a[1].equals("الفئات"))showCat();if(a[1].equals("السلة"))showCart();});n.addView(c);}return n;}
+void showCus(){tab="الرئيسية";LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);ScrollView s=new ScrollView(this);LinearLayout l=new LinearLayout(this);l.setOrientation(LinearLayout.VERTICAL);l.setPadding(20,10,20,10);s.addView(l);l.addView(T("👤 "+(user.isEmpty()?"زائر":user)+" ☀️ صباح الخير",17f,true,"#111111"));l.addView(E("🔍 ابحث باسم المنتج او رقم الموديل"));l.addView(T("متجرك - تشكيلة جديدة",16f,true,"#111111"));l.addView(T("الفئات الرئيسية",20f,true,"#111111"));if(pro.isEmpty()){l.addView(T("لا توجد منتجات بعد",16f,false,"#999999"));l.addView(T("المدير بيضيف المنتجات قريباً",14f,false,"#999999"));}else{for(String[] p:pro){LinearLayout c=new LinearLayout(this);c.setOrientation(LinearLayout.VERTICAL);c.setPadding(20,20,20,20);c.setBackground(bg("#EDEDED",25f));c.addView(T("👗 "+p[0],16f,true,"#111111"));c.addView(T(p[1]+" ر.ي | "+p[5],14f,false,"#333333"));c.addView(B("🛒 أضف للسلة",()->{cart.add(p);showCart();}));l.addView(c);}}root.addView(s);root.addView(nav());setContentView(root);}
+void showCat(){tab="الفئات";LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);ScrollView s=new ScrollView(this);LinearLayout l=new LinearLayout(this);l.setOrientation(LinearLayout.VERTICAL);l.setPadding(20,20,20,20);s.addView(l);l.addView(T("الفئات الرئيسية",20f,true,"#111111"));l.addView(T("فساتين - عبايات - عطور - إكسسوارات",16f,false,"#222222"));l.addView(T("عدد المنتجات: "+pro.size(),15f,false,"#222222"));l.addView(B("← الرئيسية",()->showCus()));root.addView(s);root.addView(nav());setContentView(root);}
+void showCart(){tab="السلة";LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);ScrollView s=new ScrollView(this);LinearLayout l=new LinearLayout(this);l.setOrientation(LinearLayout.VERTICAL);l.setPadding(25,25,25,25);s.addView(l);l.addView(T("سلة المشتريات",22f,true,"#111111"));if(cart.isEmpty()){l.addView(T("🛒 السلة فارغة",20f,true,"#111111"));}else{int tot=0,pr=0;for(String[] p:cart){tot+=N(p[1]);pr+=N(p[4]);l.addView(T(p[0]+" - "+p[1]+" ر.ي",16f,false,"#222222"));}l.addView(T("المجموع: "+(tot+2000)+" ر.ي",18f,true,P));int ft=tot+2000;int fpr=pr;l.addView(B("✅ تأكيد عبر واتساب",()->{StringBuilder m=new StringBuilder("طلب جديد من متجرك:\n");for(String[] p:cart)m.append("- ").append(p[0]).append(" ").append(p[1]).append("\n");m.append("المجموع: ").append(ft);sales+=ft;profit+=fpr;cart.clear();startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://wa.me/"+W+"?text="+Uri.encode(m.toString()))));}));}l.addView(B("← الرئيسية",()->showCus()));root.addView(s);root.addView(nav());setContentView(root);}
+                                                               }
