@@ -12,10 +12,12 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
+      - name: Give permission
+        run: chmod +x gradlew
       - name: Build Debug APK
-       run: ./gradlew assembleDebug ' 
+        run: ./gradlew assembleDebug
       - name: Upload APK to Release
         uses: softprops/action-gh-release@v2
         with:
-          tag name: vl.2 
-          files: '**/build/outputs/apk/debug/*.apk'
+          tag_name: v1.2
+          files: app/build/outputs/apk/debug/app-debug.apk
