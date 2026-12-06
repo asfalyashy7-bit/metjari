@@ -12,10 +12,9 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - name: Give permission
-        run: chmod +x gradlew
+      - uses: gradle/actions/setup-gradle@v3
       - name: Build Debug APK
-        run: ./gradlew assembleDebug
+        run: gradle assembleDebug
       - name: Upload APK to Release
         uses: softprops/action-gh-release@v2
         with:
