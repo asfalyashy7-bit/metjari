@@ -3,7 +3,7 @@
 
     <application
         android:theme="@android:style/Theme.Material"
-        android:label="ميتجاري"
+        android:label="متجرك"
         android:allowBackup="true">
 
         <activity
