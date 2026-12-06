@@ -13,9 +13,9 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
       - name: Build Debug APK
-        run: gradle assembleDebug
+       run: ./gradlew assembleDebug ' 
       - name: Upload APK to Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1
+          tag name: vl.2 
           files: '**/build/outputs/apk/debug/*.apk'
